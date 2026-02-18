@@ -1,0 +1,235 @@
+/* ============================================
+   KUSINA — login.css
+   Styles for the login page
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ---- VARIABLES ---- */
+:root {
+    --gold: #C9933A;
+    --gold-light: #E8B86D;
+    --cream: #FAF6EF;
+    --dark: #1A1208;
+    --brown: #3D2B0F;
+    --muted: #8C7355;
+    --border: #E8DDD0;
+    --red: #C0392B;
+}
+
+/* ---- RESET ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---- FULL-PAGE LAYOUT ---- */
+body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--cream);
+}
+
+/* ---- LEFT PANEL (decorative) ---- */
+.auth-banner {
+    background: linear-gradient(160deg, var(--dark) 0%, var(--brown) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 80%, rgba(201, 147, 58, 0.25) 0%, transparent 65%);
+}
+
+.banner-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.banner-tagline {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 1px;
+    position: relative;
+    text-align: center;
+}
+
+.banner-deco {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 147, 58, 0.15);
+    top: -80px;
+    right: -80px;
+}
+
+.banner-deco2 {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 147, 58, 0.1);
+    bottom: -50px;
+    left: -50px;
+}
+
+/* ---- RIGHT PANEL (form) ---- */
+.auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+}
+
+/* ---- LOGIN CARD ---- */
+.login {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.07);
+}
+
+.login h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+}
+
+.login .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* ---- FORM GROUPS ---- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--cream);
+    color: var(--dark);
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: white;
+}
+
+.form-group input.error {
+    border-color: var(--red);
+}
+
+/* ---- LOGIN BUTTON ---- */
+.btn-primary {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 0.9rem;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+/* ---- FOOTER LINK ---- */
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---- DIVIDER ---- */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 700px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-banner {
+        display: none;
+    }
+
+    .auth-panel {
+        padding: 2rem 1rem;
+    }
+}

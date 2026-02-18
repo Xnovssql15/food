@@ -1,0 +1,414 @@
+/* ============================================
+   KUSINA — fillupform.css
+   Styles for the checkout / order form page
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ---- VARIABLES ---- */
+:root {
+    --gold: #C9933A;
+    --gold-light: #E8B86D;
+    --cream: #FAF6EF;
+    --dark: #1A1208;
+    --brown: #3D2B0F;
+    --muted: #8C7355;
+    --card-bg: #FFFFFF;
+    --border: #E8DDD0;
+    --red: #C0392B;
+    --green: #27AE60;
+}
+
+/* ---- RESET ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+/* ---- HEADER ---- */
+header {
+    background: var(--dark);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    height: 70px;
+    gap: 1rem;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+.back-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+/* ---- PAGE TITLE BANNER ---- */
+.page-title {
+    background: linear-gradient(135deg, var(--dark), var(--brown));
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+}
+
+.page-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--cream);
+}
+
+.page-title p {
+    color: var(--muted);
+    margin-top: 0.5rem;
+}
+
+/* ---- TWO-COLUMN LAYOUT ---- */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 2.5rem auto;
+    padding: 0 2rem;
+}
+
+/* ---- CARDS ---- */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.card-title span {
+    background: var(--gold);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+}
+
+/* ---- FORM GRID ---- */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-row.single {
+    grid-template-columns: 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.address-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* ---- FORM INPUTS ---- */
+label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--cream);
+    color: var(--dark);
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: white;
+}
+
+input.error {
+    border-color: var(--red);
+}
+
+/* ---- ORDER SUMMARY (sticky) ---- */
+.order-summary {
+    position: sticky;
+    top: 2rem;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.order-item-name {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+.order-item-qty {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.order-item-price {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.order-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 1rem 0;
+}
+
+.order-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-total-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+}
+
+.order-total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+}
+
+.empty-order {
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.empty-order a {
+    color: var(--gold);
+}
+
+/* ---- PAYMENT METHODS ---- */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+
+.pay-option {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+}
+
+.pay-option:hover {
+    border-color: var(--gold-light);
+}
+
+.pay-option.active {
+    border-color: var(--gold);
+    background: rgba(201, 147, 58, 0.08);
+}
+
+.pay-option .pay-icon {
+    font-size: 1.6rem;
+}
+
+.pay-option .pay-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-top: 0.3rem;
+}
+
+/* ---- COD NOTICE ---- */
+.cod-notice {
+    background: #fff8e8;
+    border: 1px solid var(--gold-light);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    color: var(--brown);
+    display: none;
+    margin-bottom: 1rem;
+}
+
+/* ---- CARD PAYMENT DETAILS ---- */
+.card-details {
+    display: none;
+}
+
+/* ---- PAY BUTTON ---- */
+.pay-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.pay-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.pay-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---- SUCCESS OVERLAY ---- */
+.success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 18, 8, 0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-overlay.show {
+    display: flex;
+}
+
+.success-box {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 400px;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.success-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+}
+
+.success-box p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.success-back {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    padding: 0.7rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row,
+    .address-grid {
+        grid-template-columns: 1fr;
+    }
+}

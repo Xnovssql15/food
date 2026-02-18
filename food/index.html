@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUSINA — Filipino Restaurant</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Kusina</div>
+    <nav>
+        <a href="#foods">Foods</a>
+        <a href="#drinks">Drinks</a>
+        <a href="#dessert">Desserts</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Taste the<br><span>Filipino Flavor</span></h1>
+    <p>Fresh ingredients · Made to order · Delivered to your door</p>
+</div>
+
+<!-- FOODS -->
+<section id="foods">
+    <div class="section-header"><h2>Foods</h2></div>
+    <div class="menu-grid">
+
+        <div class="menu-item" data-name="Chicken Joy" data-price="109" data-group="food" onclick="toggleItem(this)">
+            <input type="radio" name="food" value="109">
+            <div class="item-img-wrap"><img src="img/Chickenjoy_1pc_with_1_Side.png" alt="Chicken Joy" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Chicken+Joy'"></div>
+            <div class="item-body">
+                <div class="item-name">Chicken Joy</div>
+                <div class="item-price">&#8369;109.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-name="Pizza" data-price="299" data-group="food" onclick="toggleItem(this)">
+            <input type="radio" name="food" value="299">
+            <div class="item-img-wrap"><img src="img/pizza.png" alt="Pizza" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Pizza'"></div>
+            <div class="item-body">
+                <div class="item-name">Pizza</div>
+                <div class="item-price">&#8369;299.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-name="Fried Rice" data-price="99" data-group="food" onclick="toggleItem(this)">
+            <input type="radio" name="food" value="99">
+            <div class="item-img-wrap"><img src="img/friedrice.png" alt="Fried Rice" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Fried+Rice'"></div>
+            <div class="item-body">
+                <div class="item-name">Fried Rice</div>
+                <div class="item-price">&#8369;99.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-name="Fried Fish" data-price="149" data-group="food" onclick="toggleItem(this)">
+            <input type="radio" name="food" value="149">
+            <div class="item-img-wrap"><img src="img/fish.png" alt="Fried Fish" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Fried+Fish'"></div>
+            <div class="item-body">
+                <div class="item-name">Fried Fish</div>
+                <div class="item-price">&#8369;149.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-name="Steak" data-price="999" data-group="food" onclick="toggleItem(this)">
+            <input type="radio" name="food" value="999">
+            <div class="item-img-wrap"><img src="img/steak.png" alt="Steak" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Steak'"></div>
+            <div class="item-body">
+                <div class="item-name">Steak</div>
+                <div class="item-price">&#8369;999.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DRINKS -->
+<div class="section-alt">
+    <div class="section-alt-inner">
+        <section id="drinks">
+            <div class="section-header"><h2>Drinks</h2></div>
+            <div class="menu-grid">
+
+                <div class="menu-item" data-name="Coke" data-price="50" data-group="drink-coke" onclick="toggleItem(this)">
+                    <input type="radio" name="drink-coke" value="50">
+                    <div class="item-img-wrap"><img src="img/coke.png" alt="Coke" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Coke'"></div>
+                    <div class="item-body">
+                        <div class="item-name">Coke</div>
+                        <div class="item-price" id="coke-price">&#8369;50.00 (S)</div>
+                        <div class="item-controls">
+                            <div class="qty-row">
+                                <span class="qty-label">Qty:</span>
+                                <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                            </div>
+                            <select class="size-select" onclick="event.stopPropagation()" onchange="updateSizePrice(this,'coke-price','Coke'); updateTotal()">
+                                <option value="50">S &mdash; &#8369;50</option>
+                                <option value="60">M &mdash; &#8369;60</option>
+                                <option value="70">L &mdash; &#8369;70</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-name="Orange Juice" data-price="50" data-group="drink-orange" onclick="toggleItem(this)">
+                    <input type="radio" name="drink-orange" value="50">
+                    <div class="item-img-wrap"><img src="img/orange.png" alt="Orange" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Orange+Juice'"></div>
+                    <div class="item-body">
+                        <div class="item-name">Orange Juice</div>
+                        <div class="item-price" id="orange-price">&#8369;50.00 (S)</div>
+                        <div class="item-controls">
+                            <div class="qty-row">
+                                <span class="qty-label">Qty:</span>
+                                <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                            </div>
+                            <select class="size-select" onclick="event.stopPropagation()" onchange="updateSizePrice(this,'orange-price','Orange Juice'); updateTotal()">
+                                <option value="50">S &mdash; &#8369;50</option>
+                                <option value="60">M &mdash; &#8369;60</option>
+                                <option value="70">L &mdash; &#8369;70</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-name="Nestea" data-price="50" data-group="drink-nestea" onclick="toggleItem(this)">
+                    <input type="radio" name="drink-nestea" value="50">
+                    <div class="item-img-wrap"><img src="img/nestea.jpg.png" alt="Nestea" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Nestea'"></div>
+                    <div class="item-body">
+                        <div class="item-name">Nestea</div>
+                        <div class="item-price" id="nestea-price">&#8369;50.00 (S)</div>
+                        <div class="item-controls">
+                            <div class="qty-row">
+                                <span class="qty-label">Qty:</span>
+                                <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                            </div>
+                            <select class="size-select" onclick="event.stopPropagation()" onchange="updateSizePrice(this,'nestea-price','Nestea'); updateTotal()">
+                                <option value="50">S &mdash; &#8369;50</option>
+                                <option value="60">M &mdash; &#8369;60</option>
+                                <option value="70">L &mdash; &#8369;70</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- DESSERTS -->
+<section id="dessert">
+    <div class="section-header"><h2>Desserts</h2></div>
+    <div class="menu-grid">
+
+        <div class="menu-item" data-name="Leche Flan" data-price="99" data-group="dessert-flan" onclick="toggleItem(this)">
+            <input type="radio" name="dessert-flan" value="99">
+            <div class="item-img-wrap"><img src="img/flan.jpg" alt="Leche Flan" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Leche+Flan'"></div>
+            <div class="item-body">
+                <div class="item-name">Leche Flan</div>
+                <div class="item-price">&#8369;99.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-name="Ice Cream" data-price="159" data-group="dessert-icecream" onclick="toggleItem(this)">
+            <input type="radio" name="dessert-icecream" value="159">
+            <div class="item-img-wrap"><img src="img/icecream.png" alt="Ice Cream" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Ice+Cream'"></div>
+            <div class="item-body">
+                <div class="item-name">Ice Cream</div>
+                <div class="item-price">&#8369;159.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-name="Halo-Halo" data-price="59" data-group="dessert-halo" onclick="toggleItem(this)">
+            <input type="radio" name="dessert-halo" value="59">
+            <div class="item-img-wrap"><img src="img/halo.png" alt="Halo-Halo" onerror="this.src='https://placehold.co/300x200/f5f0e8/8C7355?text=Halo-Halo'"></div>
+            <div class="item-body">
+                <div class="item-name">Halo-Halo</div>
+                <div class="item-price">&#8369;59.00</div>
+                <div class="item-controls">
+                    <div class="qty-row">
+                        <span class="qty-label">Qty:</span>
+                        <input type="number" class="qty-input" value="1" min="1" max="100" onclick="event.stopPropagation()" oninput="updateTotal()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FLOATING ORDER BAR -->
+<div class="order-bar" id="orderBar">
+    <div class="order-bar-info">
+        <div class="order-bar-count" id="orderCount">0 items selected</div>
+        <div class="order-bar-total" id="orderTotal">&#8369;0.00</div>
+    </div>
+    <a class="checkout-btn" href="fillupform.html">Checkout &#8594;</a>
+</div>
+
+</body>
+</html>
